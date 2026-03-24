@@ -302,7 +302,7 @@ Contributions are welcome! Please open an issue or submit a pull request for any
 
 ## Contact
 
-For any questions or inquiries, please contact Johnathan Edward Brown at sierrajohn1234brown@gmail.com.
+For any questions or inquiries, please contact Johnathan Edward Brown at pheonixriseofthe@gmail.com.
 
 ## References
 
