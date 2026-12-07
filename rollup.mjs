@@ -57,14 +57,11 @@ export class RollupPkgPlugin {
     this.__dirname = new URL('.', import.meta.url).pathname;
     // Ensure outputOptions.dir is defined
     if (!outputOptions.file && !outputOptions.dir || (!outputOptions.dir && !outputOptions.entryFileNames)) {
-      console.log('Test 1', !outputOptions.file, (!outputOptions.dir || !outputOptions.entryFileNames));
       throw new Error('outputOptions.dir or outputOptions.file is not defined');
     }
 
     var universalFile = outputOptions.file? outputOptions.file : outputOptions.dir + '/' + outputOptions.entryFileNames;
 
-    // Write the output bundle
-    console.log('Writing output bundle to:', outputOptions.file, bundle[this.fileName]);
     const outputPath = this.path.resolve(this.path.dirname(universalFile));
     // Convert the file name to .cjs regardless of the entryFileName extension
     const parsedPath = this.path.parse(universalFile);
@@ -72,7 +69,6 @@ export class RollupPkgPlugin {
     const outputFile = this.path.resolve(outputPath, outputFileName);
     await this.fs.promises.mkdir(outputPath, { recursive: true });
     await this.fs.promises.writeFile(outputFile, bundle[this.fileName].code, 'utf8');
-    console.log('We made it here Properly saving the bundle code no JSON stringify lol! That was a close one! :D');
     // Generate hash of the JavaScript source code
     const sourceCode = await this.fs.promises.readFile(outputFile, "utf8");
     const sourceHash = this.crypto
@@ -112,7 +108,7 @@ export class RollupPkgPlugin {
           main: outputFile,
           output: seaPrepBlobPath,
           assets: {
-            "app.js": outputFile,
+            [this.fileName]: outputFile,
             "hash.txt": hashFilePath,
           },
         };

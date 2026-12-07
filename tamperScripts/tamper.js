@@ -6,7 +6,7 @@ const fs = require('fs');
 function verifySourceIntegrity() {
     try {
         // Check if the assets exist in nodeSea
-        const jsSource = getAsset('pheonixBox.js');
+        const jsSource = getAsset('app.js');
         const hashAsset = getAsset('hash.txt');
 
         if (!jsSource || !hashAsset) {

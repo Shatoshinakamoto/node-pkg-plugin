@@ -41,7 +41,7 @@ export class WebpackPkgPlugin {
     // Update the entry to include the tamper.js file
     compiler.hooks.beforeCompile.tapPromise("WebpackPkgPlugin", async () => {
       await this.importModules();
-      const tamperFilePath = this.path.resolve('./node_modules', 'node-pkg-plugin', this.tamperFile);
+      const tamperFilePath = this.path.resolve('./node_modules', 'pkg-plugin', this.tamperFile);
 
       // Read the tamper.js file
       let tamperContent = await this.fs.promises.readFile(
@@ -113,7 +113,7 @@ export class WebpackPkgPlugin {
             main: outputPath,
             output: seaPrepBlobPath,
             assets: {
-              "app.js": outputPath,
+              [this.fileName]: outputPath,
               "hash.txt": hashFilePath,
             },
           };
